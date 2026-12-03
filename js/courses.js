@@ -142,11 +142,3 @@ const courses = [
         tone: "tone-purple"
     }
 ];
-
-/*
- * These records are directory suggestions, not a guarantee
- * that every course is currently available at the displayed price.
- *
- * Replace generic provider links with the exact official course URL
- * after verifying the specific course.
- */
