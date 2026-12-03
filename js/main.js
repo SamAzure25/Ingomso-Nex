@@ -1,61 +1,90 @@
 
+/* =========================================
+   INGOMSONEXA — HOMEPAGE INTERACTIONS
+========================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
-
-    // Mobile navigation
-    if (menuToggle && mainNav) {
-        menuToggle.addEventListener("click", () => {
-            const isOpen = mainNav.classList.toggle("active");
-
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation" : "Open navigation"
-            );
-        });
-
-        mainNav.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                mainNav.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute("aria-label", "Open navigation");
-            });
-        });
-    }
-
-    // Homepage search
     const homeSearch = document.getElementById("homeSearch");
     const searchInput = document.getElementById("searchInput");
+    const currentYear = document.getElementById("currentYear");
 
-    function performSearch(searchTerm) {
-        const term = String(searchTerm || "").trim();
+    // Automatically update the copyright year.
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
 
-        if (!term) {
-            searchInput?.focus();
-            return;
+    // Mobile navigation.
+    function closeMenu() {
+        if (!menuToggle || !mainNav) return;
+
+        mainNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        document.body.classList.remove("menu-open");
+    }
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", () => {
+            const isOpen = mainNav.classList.contains("is-open");
+
+            if (isOpen) {
+                closeMenu();
+            } else {
+                mainNav.classList.add("is-open");
+                menuToggle.setAttribute("aria-expanded", "true");
+                menuToggle.setAttribute("aria-label", "Close navigation menu");
+                document.body.classList.add("menu-open");
+            }
+        });
+
+        // Close the menu after selecting a navigation link.
+        mainNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        // Close the menu with Escape.
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+        // Close the menu if the screen is resized to desktop.
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 800) {
+                closeMenu();
+            }
+        });
+    }
+
+    // Search for learning opportunities.
+    function searchLearning(query) {
+        const trimmedQuery = query.trim();
+
+        const destination = new URL("free-learning.html", window.location.href);
+
+        if (trimmedQuery) {
+            destination.searchParams.set("search", trimmedQuery);
         }
 
-        window.location.href =
-            `platforms.html?search=${encodeURIComponent(term)}`;
+        window.location.href = destination.href;
     }
 
-    homeSearch?.addEventListener("submit", event => {
-        event.preventDefault();
-        performSearch(searchInput?.value);
-    });
+    if (homeSearch && searchInput) {
+        homeSearch.addEventListener("submit", (event) => {
+            event.preventDefault();
+            searchLearning(searchInput.value);
+        });
+    }
 
-    // Popular search shortcuts
-    document.querySelectorAll(".quick-search").forEach(button => {
+    // Popular search shortcuts.
+    document.querySelectorAll("[data-search]").forEach((button) => {
         button.addEventListener("click", () => {
-            performSearch(button.dataset.search);
+            const query = button.dataset.search || "";
+
+            searchLearning(query);
         });
     });
-
-    // Current year
-    const year = document.getElementById("currentYear");
-
-    if (year) {
-        year.textContent = new Date().getFullYear();
-    }
 });
