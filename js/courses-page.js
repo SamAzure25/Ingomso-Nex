@@ -12,50 +12,40 @@ document.addEventListener("DOMContentLoaded", () => {
     const clearFilters = document.getElementById("clearFilters");
     const resetSearch = document.getElementById("resetSearch");
 
-    // Support links such as courses.html?search=programming
+    if (!courseGrid || !searchInput) {
+        console.error("IngomsoNEXA: Required courses page elements are missing.");
+        return;
+    }
+
+    const courseData = typeof courses !== "undefined" ? courses : [];
+
     const params = new URLSearchParams(window.location.search);
     searchInput.value = params.get("search") || "";
 
-    // Convert course data into a consistent format.
     function normalize(value) {
         return String(value ?? "").trim().toLowerCase();
     }
 
     function getPriceType(course) {
-        const value = normalize(course.price ?? course.type ?? course.pricing);
-
-        if (value.includes("free") || value === "0") {
-            return "free";
-        }
-
-        if (value.includes("paid") || value.includes("subscription")) {
-            return "paid";
-        }
-
-        return normalize(course.isFree) === "true" ? "free" : "paid";
+        return normalize(course.priceType) === "free" ? "free" : "paid";
     }
 
-    function getCourseCategory(course) {
+    function getCategory(course) {
         const category = normalize(course.category);
 
-        if (category.includes("tech") || category.includes("programming") ||
-            category.includes("cyber") || category.includes("it")) {
+        if (category === "programming" ||
+            category === "technology" ||
+            category === "cybersecurity") {
             return "technology";
         }
 
-        if (category.includes("business") || category.includes("management")) {
-            return "business";
-        }
+        if (category === "business") return "business";
+        if (category === "design") return "design";
+        if (category === "marketing") return "marketing";
 
-        if (category.includes("design") || category.includes("creative")) {
-            return "design";
-        }
-
-        if (category.includes("marketing")) {
-            return "marketing";
-        }
-
-        if (category.includes("data") || category.includes("analytics")) {
+        if (category === "data & analytics" ||
+            category === "data and analytics" ||
+            category === "data") {
             return "data";
         }
 
@@ -68,86 +58,75 @@ document.addEventListener("DOMContentLoaded", () => {
         if (level.includes("beginner")) return "beginner";
         if (level.includes("intermediate")) return "intermediate";
         if (level.includes("advanced")) return "advanced";
-        if (level.includes("all")) return "all-levels";
 
         return "all-levels";
     }
 
-    function getTitle(course) {
-        return course.title || course.name || "Online course";
-    }
-
-    function getProvider(course) {
-        return course.provider || course.platform || "Online learning provider";
-    }
-
-    function getDescription(course) {
-        return course.description || "Explore this learning opportunity and check the provider's website for details.";
-    }
-
-    function getUrl(course) {
-        return course.url || course.link || "#";
-    }
-
-    function getPriceLabel(course) {
-        if (getPriceType(course) === "free") return "Free";
-
-        return course.priceLabel || course.price || "Check provider";
-    }
-
-    // Build elements safely without inserting course text as HTML.
     function createElement(tag, className, text) {
         const element = document.createElement(tag);
+
         if (className) element.className = className;
         if (text !== undefined) element.textContent = text;
+
         return element;
     }
 
     function createCourseCard(course) {
         const card = createElement("article", "course-card");
+
         const top = createElement("div", "course-card-top");
+
         const icon = createElement(
             "div",
-            "course-provider-icon",
-            String(getProvider(course).charAt(0)).toUpperCase()
+            `course-provider-icon ${course.tone || ""}`,
+            course.initials || course.provider?.charAt(0) || "I"
         );
 
         icon.setAttribute("aria-hidden", "true");
 
-        const priceType = getPriceType(course);
+        const isFree = getPriceType(course) === "free";
+
         const badge = createElement(
             "span",
-            priceType === "free" ? "course-badge" : "course-badge paid",
-            priceType === "free" ? "FREE" : "PAID"
+            isFree ? "course-badge" : "course-badge paid",
+            isFree ? "FREE" : "PAID"
         );
 
         top.append(icon, badge);
 
-        const title = createElement("h3", "", getTitle(course));
-        const provider = createElement("p", "course-provider", getProvider(course));
-        const description = createElement("p", "course-description", getDescription(course));
+        const title = createElement("h3", "", course.title);
+        const provider = createElement("p", "course-provider", course.provider);
+        const description = createElement(
+            "p",
+            "course-description",
+            course.description
+        );
 
         const meta = createElement("div", "course-meta");
+
         meta.append(
-            createElement("span", "", getCourseCategory(course).replace("-", " ")),
-            createElement("span", "", getLevel(course).replace("-", " "))
+            createElement("span", "", course.category),
+            createElement("span", "", course.level),
+            createElement("span", "", course.duration || "Check provider")
         );
 
         const footer = createElement("div", "course-card-footer");
-        const price = createElement("span", "course-price", getPriceLabel(course));
-        const link = createElement("a", "course-link", "View course ↗");
-        const url = getUrl(course);
 
-        link.href = url;
+        const price = createElement(
+            "span",
+            "course-price",
+            course.price || (isFree ? "Free" : "Price varies")
+        );
+
+        const link = createElement("a", "course-link", "View course ↗");
+
+        link.href = course.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", `View ${getTitle(course)} on the provider website`);
-
-        if (url === "#") {
-            link.removeAttribute("target");
-            link.setAttribute("aria-disabled", "true");
-            link.addEventListener("click", event => event.preventDefault());
-        }
+        link.setAttribute(
+            "aria-label",
+            `Explore ${course.title} at ${course.provider}`
+        );
 
         footer.append(price, link);
         card.append(top, title, provider, description, meta, footer);
@@ -156,86 +135,88 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderCourses() {
-        if (!Array.isArray(window.courses)) {
-            courseGrid.replaceChildren();
-            courseCount.textContent = "Course data unavailable";
-            emptyState.hidden = false;
-
-            const message = emptyState.querySelector("p");
-            if (message) {
-                message.textContent =
-                    "Check that js/courses.js defines a global courses array.";
-            }
-            return;
-        }
-
         const query = normalize(searchInput.value);
-        const selectedCategory = categoryFilter.value;
-        const selectedPrice = priceFilter.value;
-        const selectedLevel = levelFilter.value;
-        const selectedSort = sortFilter.value;
+        const category = categoryFilter?.value || "all";
+        const price = priceFilter?.value || "all";
+        const level = levelFilter?.value || "all";
+        const sort = sortFilter?.value || "featured";
 
-        let filtered = window.courses.filter(course => {
+        let results = courseData.filter(course => {
             const searchableText = [
-                getTitle(course),
-                getProvider(course),
-                getDescription(course),
+                course.title,
+                course.provider,
                 course.category,
+                course.description,
                 course.level
             ].map(normalize).join(" ");
 
-            const matchesSearch = !query || searchableText.includes(query);
-            const matchesCategory =
-                selectedCategory === "all" ||
-                getCourseCategory(course) === selectedCategory;
-            const matchesPrice =
-                selectedPrice === "all" ||
-                getPriceType(course) === selectedPrice;
-            const matchesLevel =
-                selectedLevel === "all" ||
-                getLevel(course) === selectedLevel;
+            const matchesSearch =
+                !query || searchableText.includes(query);
 
-            return matchesSearch && matchesCategory && matchesPrice && matchesLevel;
+            const matchesCategory =
+                category === "all" || getCategory(course) === category;
+
+            const matchesPrice =
+                price === "all" || getPriceType(course) === price;
+
+            const matchesLevel =
+                level === "all" ||
+                getLevel(course) === level ||
+                getLevel(course) === "all-levels";
+
+            return matchesSearch &&
+                matchesCategory &&
+                matchesPrice &&
+                matchesLevel;
         });
 
-        if (selectedSort === "name") {
-            filtered.sort((a, b) => getTitle(a).localeCompare(getTitle(b)));
-        } else if (selectedSort === "free-first") {
-            filtered.sort((a, b) =>
+        if (sort === "name") {
+            results.sort((a, b) => a.title.localeCompare(b.title));
+        }
+
+        if (sort === "free-first") {
+            results.sort((a, b) =>
                 (getPriceType(a) === "free" ? 0 : 1) -
                 (getPriceType(b) === "free" ? 0 : 1)
             );
         }
 
-        courseGrid.replaceChildren(...filtered.map(createCourseCard));
-        courseCount.textContent =
-            `${filtered.length} course${filtered.length === 1 ? "" : "s"} found`;
+        courseGrid.replaceChildren(
+            ...results.map(createCourseCard)
+        );
 
-        emptyState.hidden = filtered.length > 0;
-        courseGrid.hidden = filtered.length === 0;
+        if (courseCount) {
+            courseCount.textContent =
+                `${results.length} course${results.length === 1 ? "" : "s"} found`;
+        }
+
+        if (emptyState) emptyState.hidden = results.length > 0;
+        courseGrid.hidden = results.length === 0;
     }
 
-    function resetAllFilters() {
+    function resetFilters() {
         searchInput.value = "";
-        categoryFilter.value = "all";
-        priceFilter.value = "all";
-        levelFilter.value = "all";
-        sortFilter.value = "featured";
+
+        if (categoryFilter) categoryFilter.value = "all";
+        if (priceFilter) priceFilter.value = "all";
+        if (levelFilter) levelFilter.value = "all";
+        if (sortFilter) sortFilter.value = "featured";
 
         const url = new URL(window.location.href);
         url.searchParams.delete("search");
         window.history.replaceState({}, "", url);
+
         renderCourses();
     }
 
     searchInput.addEventListener("input", renderCourses);
-    searchButton.addEventListener("click", renderCourses);
-    categoryFilter.addEventListener("change", renderCourses);
-    priceFilter.addEventListener("change", renderCourses);
-    levelFilter.addEventListener("change", renderCourses);
-    sortFilter.addEventListener("change", renderCourses);
-    clearFilters.addEventListener("click", resetAllFilters);
-    resetSearch.addEventListener("click", resetAllFilters);
+    searchButton?.addEventListener("click", renderCourses);
+    categoryFilter?.addEventListener("change", renderCourses);
+    priceFilter?.addEventListener("change", renderCourses);
+    levelFilter?.addEventListener("change", renderCourses);
+    sortFilter?.addEventListener("change", renderCourses);
+    clearFilters?.addEventListener("click", resetFilters);
+    resetSearch?.addEventListener("click", resetFilters);
 
     searchInput.addEventListener("keydown", event => {
         if (event.key === "Enter") renderCourses();
@@ -245,19 +226,26 @@ document.addEventListener("DOMContentLoaded", () => {
         button.addEventListener("click", () => {
             searchInput.value = button.dataset.search || "";
             renderCourses();
-            document.getElementById("courseCatalog").scrollIntoView({
-                behavior: "smooth"
-            });
+
+            document.getElementById("courseCatalog")
+                ?.scrollIntoView({ behavior: "smooth" });
         });
     });
 
-    // Mobile navigation, if it isn't already managed by another script.
+    const year = document.getElementById("currentYear");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+    // Mobile menu
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
 
     if (menuToggle && mainNav) {
         menuToggle.addEventListener("click", () => {
             const isOpen = mainNav.classList.toggle("active");
+
             menuToggle.setAttribute("aria-expanded", String(isOpen));
             menuToggle.setAttribute(
                 "aria-label",
@@ -265,9 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
     }
-
-    const year = document.getElementById("currentYear");
-    if (year) year.textContent = new Date().getFullYear();
 
     renderCourses();
 });

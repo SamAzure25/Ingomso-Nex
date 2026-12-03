@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Details | IngomsoNEXA</title>
+    <meta name="description" content="Explore online course details, learning levels, pricing and official learning resources with IngomsoNEXA.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="js/courses.js" defer></script>
+    <script src="js/course-details.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">I</span>
+                <span>Ingomso<span class="logo-highlight">NEXA</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="courses.html" class="active">Courses</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="index.html#about">About</a>
+            </nav>
+
+            <a href="courses.html" class="btn btn-primary nav-cta">
+                Explore Courses
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="details-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <a href="courses.html">Courses</a>
+                    <span>/</span>
+                    <span id="breadcrumbTitle">Course Details</span>
+                </nav>
+
+                <div class="details-hero-grid">
+                    <div class="details-intro">
+                        <span class="details-eyebrow" id="courseCategory">
+                            COURSE CATEGORY
+                        </span>
+
+                        <h1 id="courseTitle">Loading course...</h1>
+
+                        <p class="details-provider">
+                            Offered by <strong id="courseProvider">Loading...</strong>
+                        </p>
+
+                        <p class="details-description" id="courseDescription">
+                            Course information will appear here.
+                        </p>
+
+                        <div class="details-badges">
+                            <span id="coursePriceBadge" class="course-badge">Loading...</span>
+                            <span id="courseLevelBadge" class="detail-chip">Level</span>
+                            <span id="courseDurationBadge" class="detail-chip">Duration</span>
+                        </div>
+
+                        <a href="#" id="providerButton"
+                           class="btn btn-primary provider-button"
+                           target="_blank" rel="noopener noreferrer">
+                            Visit Official Provider ↗
+                        </a>
+
+                        <p class="external-note">
+                            You'll continue to the provider's website to explore
+                            or enrol in the learning opportunity.
+                        </p>
+                    </div>
+
+                    <aside class="details-summary">
+                        <div class="summary-icon" id="courseInitials">IN</div>
+                        <span class="summary-label">YOUR LEARNING JOURNEY</span>
+                        <h2 id="summaryTitle">Explore something new</h2>
+                        <p>
+                            Review the course information and confirm the latest
+                            details directly with the learning provider.
+                        </p>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row">
+                            <span>Provider</span>
+                            <strong id="summaryProvider">—</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Price information</span>
+                            <strong id="summaryPrice">—</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Learning level</span>
+                            <strong id="summaryLevel">—</strong>
+                        </div>
+
+                        <p class="summary-disclaimer">
+                            Course availability, pricing, duration and
+                            certification may change. Check with the provider.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-content">
+            <div class="container details-content-grid">
+                <article class="details-main">
+                    <span class="eyebrow">COURSE OVERVIEW</span>
+                    <h2>What you'll explore</h2>
+                    <p id="overviewText">
+                        Explore the course description to understand its focus
+                        and the skills it may help you develop.
+                    </p>
+
+                    <div class="overview-notice">
+                        <span class="notice-icon">i</span>
+                        <div>
+                            <strong>Before you get started</strong>
+                            <p>
+                                Visit the official provider to confirm entry
+                                requirements, course content, fees and whether
+                                a certificate is offered.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h2 class="details-subheading">Course information</h2>
+
+                    <div class="information-list">
+                        <div>
+                            <span>Category</span>
+                            <strong id="infoCategory">—</strong>
+                        </div>
+                        <div>
+                            <span>Provider</span>
+                            <strong id="infoProvider">—</strong>
+                        </div>
+                        <div>
+                            <span>Difficulty level</span>
+                            <strong id="infoLevel">—</strong>
+                        </div>
+                        <div>
+                            <span>Duration</span>
+                            <strong id="infoDuration">—</strong>
+                        </div>
+                        <div>
+                            <span>Price</span>
+                            <strong id="infoPrice">—</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="details-sidebar">
+                    <div class="sidebar-card">
+                        <span class="eyebrow">READY TO LEARN?</span>
+                        <h3>Take your next step</h3>
+                        <p>
+                            Check the official course page for the latest
+                            information and available learning options.
+                        </p>
+                        <a href="#" id="sidebarProviderButton"
+                           class="btn btn-primary sidebar-button"
+                           target="_blank" rel="noopener noreferrer">
+                            Explore Course ↗
+                        </a>
+                    </div>
+
+                    <div class="sidebar-card related-card">
+                        <h3>Keep exploring</h3>
+                        <p>Discover more opportunities across different fields.</p>
+                        <a href="courses.html" class="related-link">
+                            Browse all courses →
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="related-courses-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MORE OPPORTUNITIES</span>
+                        <h2>You might also like</h2>
+                        <p>Explore other learning opportunities in our directory.</p>
+                    </div>
+                    <a href="courses.html" class="related-link">View all courses →</a>
+                </div>
+
+                <div class="course-grid related-course-grid" id="relatedCourses">
+                    <!-- Related courses are generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-bottom">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">I</span>
+                <span>Ingomso<span class="logo-highlight">NEXA</span></span>
+            </a>
+            <p>&copy; <span id="currentYear"></span> IngomsoNEXA. Learn today, grow tomorrow.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
