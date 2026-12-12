@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Discover universities around the world offering free online courses, open lectures, and accessible educational resources."
+    >
+
+    <title>Universities Offering Free Learning | Ingomso Nexa</title>
+
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/universities.css">
+
+    <script src="../js/universities.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="nav-container">
+
+            <a href="../index.html" class="logo" aria-label="Ingomso Nexa home">
+                <span class="logo-icon">IN</span>
+                <span>Ingomso <span class="logo-highlight">Nexa</span></span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mainNav"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="free-learning.html" class="nav-link">Free Learning</a>
+                <a href="universities.html" class="nav-link" aria-current="page">
+                    Universities
+                </a>
+                <a href="platforms.html" class="nav-link">Learning Platforms</a>
+                <a href="../index.html#about" class="nav-link">About Us</a>
+                <a href="free-learning.html" class="nav-cta">Explore Learning</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PAGE HERO -->
+        <section class="university-hero">
+            <div class="university-hero-inner">
+
+                <span class="page-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    GLOBAL UNIVERSITY DIRECTORY
+                </span>
+
+                <h1>
+                    World-class education.
+                    <span>More accessible to everyone.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover universities sharing free online courses,
+                    lecture recordings, open course materials, and other
+                    learning opportunities with the public.
+                </p>
+
+                <form id="universitySearchForm" class="university-search">
+                    <label class="visually-hidden" for="universitySearch">
+                        Search universities, countries, subjects, or learning resources
+                    </label>
+
+                    <input
+                        type="search"
+                        id="universitySearch"
+                        name="search"
+                        placeholder="Try MIT, South Africa, business, or computer science..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit">Find Universities</button>
+                </form>
+
+                <p class="search-hint">
+                    Search by institution, country, subject, or type of learning.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="university-intro">
+            <div class="university-intro-inner">
+
+                <div>
+                    <span class="section-kicker">LEARN BEYOND THE CLASSROOM</span>
+                    <h2>Find a university that shares knowledge openly.</h2>
+                </div>
+
+                <p>
+                    Some universities publish lecture notes and videos for
+                    independent study. Others offer structured online courses
+                    through their own websites or partner platforms. Explore
+                    the available options and check each institution's terms
+                    before enrolling.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- DIRECTORY -->
+        <section class="university-directory" id="universityDirectory">
+
+            <div class="directory-heading">
+                <div>
+                    <span class="section-kicker">EXPLORE INSTITUTIONS</span>
+                    <h2>Universities offering free learning</h2>
+                    <p>
+                        Discover open educational resources from universities
+                        and higher education institutions around the world.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="university-filters">
+
+                <div class="university-filter-group">
+                    <label for="regionFilter">Region</label>
+                    <select id="regionFilter">
+                        <option value="all">All regions</option>
+                        <option value="africa">Africa</option>
+                        <option value="north-america">North America</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia</option>
+                        <option value="oceania">Oceania</option>
+                        <option value="global">Global / multiple regions</option>
+                    </select>
+                </div>
+
+                <div class="university-filter-group">
+                    <label for="resourceTypeFilter">Learning resource</label>
+                    <select id="resourceTypeFilter">
+                        <option value="all">All resource types</option>
+                        <option value="open-courseware">Open courseware</option>
+                        <option value="online-courses">Online courses</option>
+                        <option value="open-lectures">Open lectures</option>
+                        <option value="mixed">Multiple resource types</option>
+                    </select>
+                </div>
+
+                <div class="university-filter-group">
+                    <label for="subjectAreaFilter">Subject area</label>
+                    <select id="subjectAreaFilter">
+                        <option value="all">All subject areas</option>
+                        <option value="technology">Technology & computing</option>
+                        <option value="business">Business & economics</option>
+                        <option value="science">Science & mathematics</option>
+                        <option value="humanities">Humanities & social sciences</option>
+                        <option value="health">Health & medicine</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="multiple">Multiple subjects</option>
+                    </select>
+                </div>
+
+                <div class="university-filter-group">
+                    <label for="certificateFilter">Certificate or credit</label>
+                    <select id="certificateFilter">
+                        <option value="all">Any option</option>
+                        <option value="certificate">Certificate available</option>
+                        <option value="no-certificate">No certificate offered</option>
+                        <option value="credit">Academic credit available</option>
+                        <option value="unknown">Check provider details</option>
+                    </select>
+                </div>
+
+                <div class="university-filter-group">
+                    <label for="universitySort">Sort by</label>
+                    <select id="universitySort">
+                        <option value="featured">Featured first</option>
+                        <option value="name-asc">Name: A–Z</option>
+                        <option value="name-desc">Name: Z–A</option>
+                        <option value="region">Region</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    id="resetUniversityFilters"
+                    class="university-reset"
+                >
+                    Reset filters
+                </button>
+
+            </div>
+
+            <!-- RESULTS -->
+            <div class="university-results-bar">
+                <p id="universityResultsCount" aria-live="polite">
+                    Loading universities...
+                </p>
+            </div>
+
+            <div
+                id="universityGrid"
+                class="university-grid"
+                aria-live="polite"
+            ></div>
+
+            <!-- EMPTY STATE -->
+            <div id="universityEmptyState" class="university-empty" hidden>
+                <h3>No matching universities found</h3>
+                <p>
+                    Try another search term or change your filters to discover
+                    more learning opportunities.
+                </p>
+
+                <button
+                    type="button"
+                    id="clearUniversitySearch"
+                    class="university-reset"
+                >
+                    Clear search and filters
+                </button>
+            </div>
+
+        </section>
+
+        <!-- IMPORTANT INFORMATION -->
+        <section class="university-disclaimer">
+            <div class="university-disclaimer-inner">
+
+                <div class="disclaimer-icon" aria-hidden="true">i</div>
+
+                <div>
+                    <h2>Understand what “free” means</h2>
+                    <p>
+                        Free access to learning materials does not necessarily
+                        include a certificate, academic credit, tutor support,
+                        or an accredited qualification. Some universities also
+                        offer paid courses alongside their free resources.
+                        Always check the official provider's conditions.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon">IN</span>
+                    <span>Ingomso <span class="logo-highlight">Nexa</span></span>
+                </a>
+
+                <p>
+                    Connecting learners with accessible educational
+                    opportunities from around the world.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="free-learning.html">Free Learning</a>
+                <a href="universities.html">Universities</a>
+                <a href="platforms.html">Learning Platforms</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Ingomso Nexa</h3>
+                <a href="../index.html">Home</a>
+                <a href="../index.html#about">About Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="currentYear"></span> Ingomso Nexa.
+                Learn without limits.
+            </p>
+
+            <p>Explore. Learn. Grow.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

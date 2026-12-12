@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover online learning platforms offering free learning resources across education, business, languages, science, agriculture, technology and more.">
+    <title>Learning Platforms | Ingomso Nexa</title>
+
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/platforms.css">
+    <script src="../js/platforms.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../index.html" class="logo" aria-label="Ingomso Nexa home">
+                <span class="logo-icon">IN</span>
+                <span>Ingomso <span class="logo-highlight">Nexa</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="free-learning.html" class="nav-link">Free Learning</a>
+                <a href="universities.html" class="nav-link">Universities</a>
+                <a href="platforms.html" class="nav-link active" aria-current="page">Platforms</a>
+                <a href="../index.html#about" class="nav-link">About</a>
+                <a href="#platformDirectory" class="nav-cta">Explore Platforms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="platforms-hero">
+            <div class="platforms-hero-inner">
+                <span class="page-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR NEXT OPPORTUNITY STARTS HERE
+                </span>
+
+                <h1>
+                    Learn something new.
+                    <span>Open new doors.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore online learning platforms covering everything from
+                    business and languages to science, agriculture, technology
+                    and creative skills. Your next learning opportunity could
+                    be just one click away.
+                </p>
+
+                <form class="platform-search" id="platformSearchForm" role="search">
+                    <label class="visually-hidden" for="platformSearch">
+                        Search platforms, subjects or skills
+                    </label>
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input type="search" id="platformSearch"
+                           placeholder="Try marketing, languages, coding, agriculture..."
+                           autocomplete="off">
+                    <button type="submit">Find platforms</button>
+                </form>
+
+                <p class="search-hint">
+                    Discover learning opportunities for different interests,
+                    goals and career paths.
+                </p>
+
+                <div class="hero-subjects" aria-label="Popular subject areas">
+                    <button type="button" class="subject-chip" data-subject="Business & Marketing">Business</button>
+                    <button type="button" class="subject-chip" data-subject="Languages">Languages</button>
+                    <button type="button" class="subject-chip" data-subject="Science & Mathematics">Science & Maths</button>
+                    <button type="button" class="subject-chip" data-subject="Agriculture & Environment">Agriculture</button>
+                    <button type="button" class="subject-chip" data-subject="Technology & IT">Technology</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="platforms-intro">
+            <div class="platforms-intro-inner">
+                <div>
+                    <span class="section-kicker">LEARNING WITHOUT BORDERS</span>
+                    <h2>One directory. Many possibilities.</h2>
+                </div>
+                <p>
+                    You don't need to rely on one website to learn everything.
+                    Compare platforms, explore new subjects and find the
+                    learning resources that suit your goals.
+                </p>
+            </div>
+        </section>
+
+        <!-- Directory -->
+        <section class="platform-directory" id="platformDirectory">
+            <div class="directory-heading">
+                <div>
+                    <span class="section-kicker">EXPLORE THE DIRECTORY</span>
+                    <h2>Find your learning platform</h2>
+                    <p>Search, filter and discover platforms that match your interests.</p>
+                </div>
+            </div>
+
+            <form class="platform-filters" id="platformFilters">
+                <div class="filter-group filter-search-group">
+                    <label for="directorySearch">Search</label>
+                    <input type="search" id="directorySearch"
+                           placeholder="Platform, skill or subject">
+                </div>
+
+                <div class="filter-group">
+                    <label for="subjectFilter">Subject area</label>
+                    <select id="subjectFilter">
+                        <option value="">All subject areas</option>
+                        <option value="Business & Marketing">Business & Marketing</option>
+                        <option value="Languages">Languages</option>
+                        <option value="Science & Mathematics">Science & Mathematics</option>
+                        <option value="Health & Wellbeing">Health & Wellbeing</option>
+                        <option value="Agriculture & Environment">Agriculture & Environment</option>
+                        <option value="Technology & IT">Technology & IT</option>
+                        <option value="Creative Arts & Design">Creative Arts & Design</option>
+                        <option value="Education & General Learning">Education & General Learning</option>
+                        <option value="Professional & Career Skills">Professional & Career Skills</option>
+                        <option value="Multiple Subjects">Multiple Subjects</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="accessFilter">Free-learning model</label>
+                    <select id="accessFilter">
+                        <option value="">All access models</option>
+                        <option value="fully-free">Core learning is free</option>
+                        <option value="mixed">Free and paid options</option>
+                        <option value="open-resources">Open educational resources</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortPlatforms">Sort by</label>
+                    <select id="sortPlatforms">
+                        <option value="featured">Recommended order</option>
+                        <option value="az">Name: A to Z</option>
+                        <option value="za">Name: Z to A</option>
+                    </select>
+                </div>
+
+                <button type="button" class="filter-reset" id="resetPlatformFilters">
+                    Reset filters
+                </button>
+            </form>
+
+            <div class="platform-results-bar" aria-live="polite">
+                <p id="platformResultsCount">Loading platforms...</p>
+                <span>Always check each platform's current terms.</span>
+            </div>
+
+            <div class="platform-grid" id="platformGrid">
+                <!-- Platform cards are generated by platforms.js -->
+            </div>
+
+            <div class="platform-empty" id="platformEmptyState" hidden>
+                <div class="empty-icon">⌕</div>
+                <h3>No matching platforms found</h3>
+                <p>Try a different search term or reset your filters.</p>
+                <button type="button" id="clearPlatformSearch">Clear filters</button>
+            </div>
+        </section>
+
+        <!-- Important information -->
+        <section class="platforms-note">
+            <div class="platforms-note-inner">
+                <div class="note-icon" aria-hidden="true">i</div>
+                <div>
+                    <span class="section-kicker">A QUICK REMINDER</span>
+                    <h2>Free learning doesn't always mean a free certificate.</h2>
+                    <p>
+                        Some platforms provide free lessons but charge for
+                        certificates, graded assessments, premium features or
+                        extended access. Others offer open learning materials
+                        without formal teaching or academic credit. Check the
+                        terms of the specific course before enrolling.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon">IN</span>
+                    <span>Ingomso <span class="logo-highlight">Nexa</span></span>
+                </a>
+                <p>
+                    Connecting learners to accessible educational
+                    opportunities and resources from around the world.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="free-learning.html">Free Learning</a>
+                <a href="universities.html">Universities</a>
+                <a href="platforms.html">Learning Platforms</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Ingomso Nexa</h3>
+                <a href="../index.html">Home</a>
+                <a href="../index.html#about">About Us</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Ingomso Nexa. Learn today. Grow tomorrow.</p>
+            <p>Learning opportunities for everyone.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
