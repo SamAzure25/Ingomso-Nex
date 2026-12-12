@@ -971,3 +971,437 @@ select:focus-visible {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* =====================================================
+   INGOMSO NEXA — LEARNING DIRECTORY ENHANCEMENTS
+   Append to: styles/free-learning.css
+===================================================== */
+
+/* ---------- DIRECTORY FILTER LAYOUT ---------- */
+
+.directory-controls {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin: 30px 0 20px;
+    padding: 24px;
+    background: var(--nexa-white, #ffffff);
+    border: 1px solid var(--nexa-border, #e6e8ef);
+    border-radius: var(--nexa-radius, 18px);
+    box-shadow: var(--nexa-shadow, 0 15px 45px rgba(16, 23, 42, 0.08));
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.filter-group label {
+    color: var(--nexa-navy, #10172a);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.filter-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 34px 11px 12px;
+    color: var(--nexa-navy, #10172a);
+    background-color: var(--nexa-background, #f7f8fc);
+    border: 1px solid var(--nexa-border, #e6e8ef);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.filter-group select:hover {
+    border-color: var(--nexa-orange, #ff7a24);
+}
+
+.filter-group select:focus-visible {
+    outline: 3px solid rgba(255, 122, 36, 0.2);
+    outline-offset: 2px;
+    border-color: var(--nexa-orange, #ff7a24);
+}
+
+/* ---------- RESET BUTTON ---------- */
+
+.reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 16px;
+    color: var(--nexa-navy, #10172a);
+    background: var(--nexa-white, #ffffff);
+    border: 1px solid var(--nexa-border, #e6e8ef);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.reset-button:hover {
+    color: var(--nexa-white, #ffffff);
+    background: var(--nexa-navy, #10172a);
+    border-color: var(--nexa-navy, #10172a);
+}
+
+.reset-button:active {
+    transform: translateY(1px);
+}
+
+.reset-button:focus-visible,
+.card-link:focus-visible {
+    outline: 3px solid rgba(255, 122, 36, 0.35);
+    outline-offset: 3px;
+}
+
+/* ---------- RESULTS SUMMARY ---------- */
+
+.results-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#resultsCount {
+    margin: 0;
+    color: var(--nexa-muted, #687086);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+/* ---------- COURSE GRID ---------- */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.learning-grid[hidden],
+.empty-state[hidden] {
+    display: none !important;
+}
+
+/* ---------- COURSE CARD ---------- */
+
+.learning-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    background: var(--nexa-white, #ffffff);
+    border: 1px solid var(--nexa-border, #e6e8ef);
+    border-radius: var(--nexa-radius, 18px);
+    box-shadow: 0 6px 22px rgba(16, 23, 42, 0.04);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 122, 36, 0.5);
+    box-shadow: var(--nexa-shadow, 0 15px 45px rgba(16, 23, 42, 0.08));
+}
+
+.card-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.provider-mark {
+    display: inline-flex;
+    align-items: center;
+    max-width: 58%;
+    padding: 7px 10px;
+    color: var(--nexa-navy, #10172a);
+    background: #f0f2f8;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.status-label {
+    display: inline-flex;
+    align-items: center;
+    max-width: 60%;
+    padding: 7px 10px;
+    color: #126345;
+    background: #e8f7ef;
+    border: 1px solid #c8edda;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.learning-card h3 {
+    margin: 0 0 12px;
+    color: var(--nexa-navy, #10172a);
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+}
+
+.provider-description {
+    margin: 0 0 18px;
+    color: var(--nexa-muted, #687086);
+    font-size: 0.91rem;
+    line-height: 1.75;
+}
+
+/* ---------- SKILL TAGS ---------- */
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+}
+
+.card-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    color: var(--nexa-navy, #10172a);
+    background: #f4f5f9;
+    border: 1px solid #e8eaf1;
+    border-radius: 7px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ---------- COURSE DETAILS ---------- */
+
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px 0;
+    margin-top: auto;
+    border-top: 1px solid var(--nexa-border, #e6e8ef);
+}
+
+.card-meta span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    color: #4b5368;
+    background: #f7f8fc;
+    border-radius: 7px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ---------- CERTIFICATE DETAILS ---------- */
+
+.certificate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0 0 20px;
+    padding: 13px 14px;
+    background: #fff8f2;
+    border-left: 3px solid var(--nexa-orange, #ff7a24);
+    border-radius: 0 9px 9px 0;
+}
+
+.certificate-info strong {
+    color: var(--nexa-navy, #10172a);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.certificate-info span {
+    color: #626b7e;
+    font-size: 0.79rem;
+    line-height: 1.65;
+}
+
+/* ---------- OFFICIAL COURSE LINK ---------- */
+
+.card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 16px;
+    color: var(--nexa-white, #ffffff);
+    background: var(--nexa-orange, #ff7a24);
+    border: 1px solid var(--nexa-orange, #ff7a24);
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.card-link:hover {
+    color: var(--nexa-white, #ffffff);
+    background: var(--nexa-orange-dark, #ed6514);
+    border-color: var(--nexa-orange-dark, #ed6514);
+}
+
+.card-link span {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+/* ---------- EMPTY SEARCH RESULTS ---------- */
+
+.empty-state {
+    padding: 54px 24px;
+    text-align: center;
+    background: var(--nexa-white, #ffffff);
+    border: 1px dashed #cfd4e1;
+    border-radius: var(--nexa-radius, 18px);
+}
+
+.empty-state h3 {
+    margin: 0 0 10px;
+    color: var(--nexa-navy, #10172a);
+    font-size: 1.35rem;
+}
+
+.empty-state p {
+    max-width: 460px;
+    margin: 0 auto 22px;
+    color: var(--nexa-muted, #687086);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1100px) {
+    .directory-controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- SMALL TABLET ---------- */
+
+@media (max-width: 800px) {
+    .directory-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .learning-grid {
+        gap: 18px;
+    }
+
+    .learning-card {
+        padding: 20px;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 560px) {
+    .directory-controls {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 18px;
+        margin-top: 22px;
+    }
+
+    .filter-group select {
+        min-height: 48px;
+        font-size: 0.9rem;
+    }
+
+    .reset-button {
+        width: 100%;
+    }
+
+    .learning-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .learning-card {
+        padding: 20px;
+    }
+
+    .learning-card h3 {
+        font-size: 1.12rem;
+    }
+
+    .card-topline {
+        flex-wrap: wrap;
+    }
+
+    .provider-mark,
+    .status-label {
+        max-width: 100%;
+    }
+
+    .results-summary {
+        align-items: flex-start;
+    }
+
+    .empty-state {
+        padding: 38px 20px;
+    }
+}
+
+/* ---------- REDUCED MOTION ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .learning-card,
+    .card-link,
+    .reset-button,
+    .filter-group select {
+        transition: none;
+    }
+
+    .learning-card:hover,
+    .reset-button:active {
+        transform: none;
+    }
+}

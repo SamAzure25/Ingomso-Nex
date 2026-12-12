@@ -1,204 +1,273 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="description" content="Explore free learning opportunities from universities and trusted learning platforms around the world with IngomsoNEXA.">
+    <meta
+      name="description"
+      content="Explore free learning opportunities from universities and trusted learning platforms around the world with IngomsoNEXA."
+    />
 
-    <meta name="theme-color" content="#10172a">
+    <meta name="theme-color" content="#10172a" />
 
     <title>Free Learning Opportunities | IngomsoNEXA</title>
 
-    <link rel="stylesheet" href="free-learning.css">
-    <script src="free-learning.js" defer></script>
-</head>
+    <link rel="stylesheet" href="../styles/free-learning.css" />
+    <script src="../js/free-learning.js" defer></script>
+  </head>
 
-<body>
+  <body>
     <header class="site-header">
-        <div class="container nav-container">
-            <a class="logo" href="index.html" aria-label="IngomsoNEXA homepage">
-                <span class="logo-icon">IN</span>
-                <span>Ingomso<span class="logo-highlight">NEXA</span></span>
-            </a>
+      <div class="container nav-container">
+        <a class="logo" href="index.html" aria-label="IngomsoNEXA homepage">
+          <span class="logo-icon">IN</span>
+          <span>Ingomso<span class="logo-highlight">NEXA</span></span>
+        </a>
 
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="mainNav"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-                <a class="nav-link" href="index.html">Home</a>
-                <a class="nav-link active" href="free-learning.html" aria-current="page">Free Learning</a>
-                <a class="nav-link" href="universities.html">Universities</a>
-                <a class="nav-link" href="platforms.html">Platforms</a>
-                <a class="nav-link" href="index.html#about">About</a>
-                <a class="btn btn-primary nav-cta" href="#learningResources">Explore Resources</a>
-            </nav>
-        </div>
+        <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a
+            class="nav-link active"
+            href="free-learning.html"
+            aria-current="page"
+            >Free Learning</a
+          >
+          <a class="nav-link" href="universities.html">Universities</a>
+          <a class="nav-link" href="platforms.html">Platforms</a>
+          <a class="nav-link" href="index.html#about">About</a>
+          <a class="btn btn-primary nav-cta" href="#learningResources"
+            >Explore Resources</a
+          >
+        </nav>
+      </div>
     </header>
 
     <main>
-        <section class="page-hero">
-            <div class="container page-hero-content">
-                <p class="eyebrow">
-                    <span class="eyebrow-dot"></span>
-                    YOUR NEXT OPPORTUNITY STARTS HERE
-                </p>
+      <section class="page-hero">
+        <div class="container page-hero-content">
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            YOUR NEXT OPPORTUNITY STARTS HERE
+          </p>
 
-                <h1>
-                    Learn something new.
-                    <span>Open new doors.</span>
-                </h1>
+          <h1>
+            Learn something new.
+            <span>Open new doors.</span>
+          </h1>
 
-                <p class="page-hero-description">
-                    Discover free learning resources from universities and trusted
-                    education platforms around the world. Explore your interests,
-                    build practical skills and learn at your own pace.
-                </p>
+          <p class="page-hero-description">
+            Discover free learning resources from universities and trusted
+            education platforms around the world. Explore your interests, build
+            practical skills and learn at your own pace.
+          </p>
 
-                <form class="search-form" id="learningSearchForm" role="search">
-                    <span class="search-icon" aria-hidden="true">⌕</span>
+          <form id="learningSearchForm" class="search-form">
+            <input
+              type="search"
+              id="learningSearch"
+              placeholder="Search courses, skills, or subjects..."
+              aria-label="Search learning opportunities"
+            />
+            <button type="submit">Search</button>
+          </form>
 
-                    <label class="visually-hidden" for="learningSearch">
-                        Search learning opportunities
-                    </label>
+          <p class="search-hint">
+            Explore by subject, learning platform or skill.
+          </p>
+        </div>
+      </section>
 
-                    <input
-                        type="search"
-                        id="learningSearch"
-                        name="search"
-                        placeholder="Try web development, business, science..."
-                        autocomplete="off"
-                    >
-
-                    <button class="btn btn-primary" type="submit">Search</button>
-                </form>
-
-                <p class="search-hint">
-                    Explore by subject, learning platform or skill.
-                </p>
+      <section class="directory-section" id="learningResources">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE LEARNING DIRECTORY</p>
+              <h2>Find your next learning opportunity</h2>
+              <p class="section-description">
+                Browse independently provided learning resources and follow the
+                official link to get started.
+              </p>
             </div>
-        </section>
+          </div>
 
-        <section class="directory-section" id="learningResources">
-            <div class="container">
-                <div class="section-heading">
-                    <div>
-                        <p class="section-kicker">THE LEARNING DIRECTORY</p>
-                        <h2>Find your next learning opportunity</h2>
-                        <p class="section-description">
-                            Browse independently provided learning resources and
-                            follow the official link to get started.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="directory-controls">
-                    <div class="category-filters" aria-label="Filter by subject">
-                        <button class="filter-button active" type="button" data-category="All" aria-pressed="true">All subjects</button>
-                        <button class="filter-button" type="button" data-category="Technology" aria-pressed="false">Technology</button>
-                        <button class="filter-button" type="button" data-category="Business" aria-pressed="false">Business</button>
-                        <button class="filter-button" type="button" data-category="Science" aria-pressed="false">Science</button>
-                        <button class="filter-button" type="button" data-category="Health" aria-pressed="false">Health</button>
-                        <button class="filter-button" type="button" data-category="Languages" aria-pressed="false">Languages</button>
-                        <button class="filter-button" type="button" data-category="Arts" aria-pressed="false">Arts & Humanities</button>
-                        <button class="filter-button" type="button" data-category="Data" aria-pressed="false">Data</button>
-                        <button class="filter-button" type="button" data-category="Personal Development" aria-pressed="false">Personal Development</button>
-                    </div>
-
-                    <div class="sort-control">
-                        <label for="sortResources">Sort by</label>
-                        <select id="sortResources">
-                            <option value="featured">Featured</option>
-                            <option value="name">Name: A–Z</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="results-summary">
-                    <p id="resultsCount" aria-live="polite">Loading learning resources...</p>
-                    <button class="reset-button" id="resetFilters" type="button">Clear filters</button>
-                </div>
-
-                <div class="learning-grid" id="learningGrid">
-                    <!-- Resource cards are generated by free-learning.js. -->
-                </div>
-
-                <div class="empty-state" id="emptyState" hidden>
-                    <span class="empty-state-icon" aria-hidden="true">⌕</span>
-                    <h3>No matching resources found</h3>
-                    <p>Try a different search term or choose another subject.</p>
-                    <button class="btn btn-primary" id="emptyResetButton" type="button">
-                        Show all resources
-                    </button>
-                </div>
-
-                <p class="directory-disclaimer">
-                    <strong>A note about costs:</strong> We aim to highlight free learning
-                    access. Some providers may charge for certificates, examinations,
-                    subscriptions or selected programmes. Always check the official
-                    provider's terms before enrolling.
-                </p>
+          <div class="directory-controls">
+            <div class="filter-group">
+              <label for="subjectFilter">Subject</label>
+              <select id="subjectFilter">
+                <option value="all">All subjects</option>
+                <option value="technology">Technology & IT</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="science">Science</option>
+                <option value="health">Health</option>
+                <option value="languages">Languages</option>
+                <option value="education">Education</option>
+                <option value="personal-development">
+                  Personal development
+                </option>
+              </select>
             </div>
-        </section>
 
-        <section class="directory-note">
-            <div class="container directory-note-inner">
-                <div class="note-icon" aria-hidden="true">✦</div>
-                <div>
-                    <h2>Knowledge should be easier to discover.</h2>
-                    <p>
-                        IngomsoNEXA is a directory, not a course provider.
-                        Learning materials, enrolment conditions and fees are
-                        controlled by each external provider.
-                    </p>
-                </div>
+            <div class="filter-group">
+              <label for="levelFilter">Difficulty level</label>
+              <select id="levelFilter">
+                <option value="all">All levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+                <option value="mixed">Multiple levels</option>
+              </select>
             </div>
-        </section>
+
+            <div class="filter-group">
+              <label for="formatFilter">Learning format</label>
+              <select id="formatFilter">
+                <option value="all">All formats</option>
+                <option value="self-paced">Self-paced</option>
+                <option value="structured-path">
+                  Structured learning path
+                </option>
+                <option value="course-materials">Open course materials</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="certificateFilter">Certificate</label>
+              <select id="certificateFilter">
+                <option value="all">Any certificate option</option>
+                <option value="yes">Certificate or badge available</option>
+                <option value="no">No certificate offered</option>
+                <option value="paid">Paid certificate option</option>
+                <option value="unknown">Not confirmed</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sortResources">Sort results</label>
+              <select id="sortResources">
+                <option value="featured">Featured first</option>
+                <option value="title-asc">Title: A–Z</option>
+                <option value="title-desc">Title: Z–A</option>
+                <option value="level">Difficulty level</option>
+              </select>
+            </div>
+
+            <button type="button" id="resetFilters" class="reset-button">
+              Reset filters
+            </button>
+          </div>
+
+          <div class="results-summary">
+            <p id="resultsCount" aria-live="polite">
+              Loading learning opportunities...
+            </p>
+          </div>
+
+          <div id="learningGrid" class="learning-grid"></div>
+
+          <div id="emptyState" class="empty-state" hidden>
+            <h3>No matching learning opportunities</h3>
+            <p>Try changing your search or removing some filters.</p>
+            <button type="button" id="emptyResetButton" class="reset-button">
+              Clear filters
+            </button>
+          </div>
+
+          <div class="results-summary">
+            <p id="resultsCount" aria-live="polite">
+              Loading learning resources...
+            </p>
+            <button class="reset-button" id="resetFilters" type="button">
+              Clear filters
+            </button>
+          </div>
+
+          <div class="learning-grid" id="learningGrid">
+            <!-- Resource cards are generated by free-learning.js. -->
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-state-icon" aria-hidden="true">⌕</span>
+            <h3>No matching resources found</h3>
+            <p>Try a different search term or choose another subject.</p>
+            <button class="btn btn-primary" id="emptyResetButton" type="button">
+              Show all resources
+            </button>
+          </div>
+
+          <p class="directory-disclaimer">
+            <strong>A note about costs:</strong> We aim to highlight free
+            learning access. Some providers may charge for certificates,
+            examinations, subscriptions or selected programmes. Always check the
+            official provider's terms before enrolling.
+          </p>
+        </div>
+      </section>
+
+      <section class="directory-note">
+        <div class="container directory-note-inner">
+          <div class="note-icon" aria-hidden="true">✦</div>
+          <div>
+            <h2>Knowledge should be easier to discover.</h2>
+            <p>
+              IngomsoNEXA is a directory, not a course provider. Learning
+              materials, enrolment conditions and fees are controlled by each
+              external provider.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-main">
-            <div class="footer-brand">
-                <a class="logo footer-logo" href="index.html">
-                    <span class="logo-icon">IN</span>
-                    <span>Ingomso<span class="logo-highlight">NEXA</span></span>
-                </a>
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="logo footer-logo" href="index.html">
+            <span class="logo-icon">IN</span>
+            <span>Ingomso<span class="logo-highlight">NEXA</span></span>
+          </a>
 
-                <p>
-                    Connecting learners everywhere with accessible learning
-                    opportunities and a world of knowledge.
-                </p>
-            </div>
-
-            <div class="footer-column">
-                <h3>Explore</h3>
-                <a href="free-learning.html">Free Learning</a>
-                <a href="universities.html">Universities</a>
-                <a href="platforms.html">Learning Platforms</a>
-            </div>
-
-            <div class="footer-column">
-                <h3>IngomsoNEXA</h3>
-                <a href="index.html#about">About Us</a>
-                <a href="index.html">Home</a>
-            </div>
+          <p>
+            Connecting learners everywhere with accessible learning
+            opportunities and a world of knowledge.
+          </p>
         </div>
 
-        <div class="container footer-bottom">
-            <p>&copy; <span id="currentYear"></span> IngomsoNEXA. All rights reserved.</p>
-            <p>Discover knowledge. Build your future.</p>
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="free-learning.html">Free Learning</a>
+          <a href="universities.html">Universities</a>
+          <a href="platforms.html">Learning Platforms</a>
         </div>
+
+        <div class="footer-column">
+          <h3>IngomsoNEXA</h3>
+          <a href="index.html#about">About Us</a>
+          <a href="index.html">Home</a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>
+          &copy; <span id="currentYear"></span> IngomsoNEXA. All rights
+          reserved.
+        </p>
+        <p>Discover knowledge. Build your future.</p>
+      </div>
     </footer>
-</body>
+  </body>
 </html>

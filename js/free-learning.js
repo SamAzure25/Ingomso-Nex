@@ -1,7 +1,8 @@
 
-/* =========================================
-   INGOMSONEXA — FREE LEARNING PAGE
-========================================= */
+/* =====================================================
+   INGOMSO NEXA — FREE LEARNING DIRECTORY
+   File: scripts/free-learning.js
+===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.getElementById("menuToggle");
@@ -10,241 +11,667 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchForm = document.getElementById("learningSearchForm");
     const searchInput = document.getElementById("learningSearch");
 
+    const subjectFilter = document.getElementById("subjectFilter");
+    const levelFilter = document.getElementById("levelFilter");
+    const formatFilter = document.getElementById("formatFilter");
+    const certificateFilter = document.getElementById("certificateFilter");
+    const sortResources = document.getElementById("sortResources");
+
     const learningGrid = document.getElementById("learningGrid");
     const resultsCount = document.getElementById("resultsCount");
     const emptyState = document.getElementById("emptyState");
 
     const resetFilters = document.getElementById("resetFilters");
     const emptyResetButton = document.getElementById("emptyResetButton");
-    const sortResources = document.getElementById("sortResources");
-
     const currentYear = document.getElementById("currentYear");
-    const filterButtons = document.querySelectorAll("[data-category]");
-
-    let activeCategory = "All";
-    let searchQuery = "";
 
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
     }
 
-    /* -----------------------------------------
-       LEARNING RESOURCE CATALOGUE
+    /* -----------------------------------------------------
+       1. LEARNING OPPORTUNITIES
 
-       These are external learning providers.
-       IngomsoNEXA does not host their courses.
-    ----------------------------------------- */
+       These are individual courses, curricula or learning
+       collections linked to their official providers.
 
-    const resources = [
+       "unknown" means certificate information has not been
+       confirmed. It does not mean a certificate is unavailable.
+    ----------------------------------------------------- */
+
+    const learningResources = [
         {
-            id: "mit-ocw",
-            name: "MIT OpenCourseWare",
-            initials: "MIT",
-            markStyle: "navy",
+            id: "microsoft-python-path",
+            title: "Get Started with Python Programming",
+            provider: "Microsoft Learn",
+            subject: "programming",
+            level: "beginner",
+            format: "structured-path",
+            duration: "3 hr 12 min",
+            cost: "free",
+            certificateStatus: "unknown",
+            certificateDetails:
+                "Check the provider for current achievement and credential details.",
             description:
-                "Explore openly available teaching materials from MIT courses, including lecture notes, assignments, readings and selected video lectures.",
-            categories: ["Technology", "Science", "Data"],
-            tags: ["Engineering", "Computer Science", "Mathematics"],
-            access: "Free materials",
-            accessType: "free",
-            details:
-                "Self-study materials are free. No certificate or academic credit is awarded through OpenCourseWare.",
-            url: "https://ocw.mit.edu/",
-            featured: 1
+                "Learn Python fundamentals, including variables, input, and conditional logic, through a structured learning path.",
+            skills: [
+                "Python",
+                "Programming fundamentals",
+                "Variables",
+                "Conditionals"
+            ],
+            url:
+                "https://learn.microsoft.com/training/paths/get-started-with-python-fundamentals/",
+            featured: true
         },
         {
-            id: "openlearn",
-            name: "OpenLearn",
-            initials: "OU",
-            markStyle: "blue",
+            id: "microsoft-first-python-code",
+            title: "Write Your First Code Using Python",
+            provider: "Microsoft Learn",
+            subject: "programming",
+            level: "beginner",
+            format: "self-paced",
+            duration: "39 min",
+            cost: "free",
+            certificateStatus: "unknown",
+            certificateDetails:
+                "Check the provider for current achievement and credential details.",
             description:
-                "Discover free courses and learning materials from The Open University across a broad range of subjects.",
-            categories: ["Business", "Health", "Arts", "Personal Development", "Science"],
-            tags: ["Education", "Society", "Study Skills"],
-            access: "Free learning",
-            accessType: "free",
-            details:
-                "Free learning resources. Check individual course pages for available statements of participation or badges.",
-            url: "https://www.open.edu/openlearn/",
-            featured: 2
+                "Start writing Python code and explore the basic building blocks of a Python program.",
+            skills: [
+                "Python",
+                "Coding basics",
+                "Programming"
+            ],
+            url:
+                "https://learn.microsoft.com/en-us/training/modules/write-first-python-code/",
+            featured: true
         },
         {
-            id: "freecodecamp",
-            name: "freeCodeCamp",
-            initials: "fCC",
-            markStyle: "navy",
+            id: "freecodecamp-python",
+            title: "Learn Python for Beginners",
+            provider: "freeCodeCamp",
+            subject: "programming",
+            level: "beginner",
+            format: "self-paced",
+            duration: "5 hours",
+            cost: "free",
+            certificateStatus: "yes",
+            certificateDetails:
+                "freeCodeCamp offers free certifications for eligible completed curricula. Check the course catalogue for the current requirements.",
             description:
-                "Learn programming and web development through interactive lessons, coding exercises and practical projects.",
-            categories: ["Technology", "Data"],
-            tags: ["HTML", "CSS", "JavaScript", "Python"],
-            access: "Free curriculum",
-            accessType: "free",
-            details:
-                "Free coding curriculum and eligible certifications. Check the official site for current certification requirements.",
-            url: "https://www.freecodecamp.org/learn/",
-            featured: 3
+                "Build your Python knowledge with beginner-friendly lessons and practical programming exercises.",
+            skills: [
+                "Python",
+                "Problem solving",
+                "Programming basics"
+            ],
+            url: "https://www.freecodecamp.org/catalog",
+            featured: true
         },
         {
-            id: "khan-academy",
-            name: "Khan Academy",
-            initials: "KA",
-            markStyle: "green",
+            id: "odin-full-stack-javascript",
+            title: "Full Stack JavaScript",
+            provider: "The Odin Project",
+            subject: "technology",
+            level: "mixed",
+            format: "structured-path",
+            duration: "",
+            cost: "free",
+            certificateStatus: "no",
+            certificateDetails:
+                "The curriculum is designed around learning and projects rather than a course completion certificate.",
             description:
-                "Build your foundations with lessons, practice exercises and explanations in mathematics, science, computing and more.",
-            categories: ["Technology", "Science", "Data", "Health"],
-            tags: ["Mathematics", "Biology", "Computing"],
-            access: "Free learning",
-            accessType: "free",
-            details:
-                "Free lessons and practice resources. Subject availability varies by topic.",
-            url: "https://www.khanacademy.org/",
-            featured: 4
+                "Follow a project-based web development curriculum covering HTML, CSS, JavaScript, React, databases, and Node.js.",
+            skills: [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "React",
+                "Node.js",
+                "Web development"
+            ],
+            url:
+                "https://www.theodinproject.com/paths/full-stack-javascript",
+            featured: true
         },
         {
-            id: "microsoft-learn",
-            name: "Microsoft Learn",
-            initials: "MS",
-            markStyle: "blue",
+            id: "mdn-web-development",
+            title: "Learn Web Development",
+            provider: "MDN Web Docs",
+            subject: "technology",
+            level: "mixed",
+            format: "course-materials",
+            duration: "",
+            cost: "free",
+            certificateStatus: "no",
+            certificateDetails:
+                "MDN provides learning documentation and exercises, not a course completion certificate.",
             description:
-                "Explore technical learning paths and hands-on training for Microsoft technologies, cloud services, AI and software development.",
-            categories: ["Technology", "Data"],
-            tags: ["Azure", "AI", "Cloud", "Developer Tools"],
-            access: "Free learning",
-            accessType: "free",
-            details:
-                "Learning modules are available free. Microsoft certification exams may require payment.",
-            url: "https://learn.microsoft.com/training/",
-            featured: 5
+                "Use structured learning materials to develop core front-end skills in HTML, CSS, and JavaScript.",
+            skills: [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Front-end development",
+                "Accessibility"
+            ],
+            url:
+                "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+            featured: true
         },
         {
-            id: "alison",
-            name: "Alison",
-            initials: "A",
-            markStyle: "green",
+            id: "mit-intro-programming",
+            title: "Introductory Programming",
+            provider: "MIT OpenCourseWare",
+            subject: "programming",
+            level: "mixed",
+            format: "course-materials",
+            duration: "",
+            cost: "free",
+            certificateStatus: "no",
+            certificateDetails:
+                "MIT OpenCourseWare materials are available for independent study and do not provide a certificate or academic credit.",
             description:
-                "Find online learning across business, technology, health, languages and personal development.",
-            categories: ["Business", "Technology", "Health", "Languages", "Personal Development"],
-            tags: ["Career Skills", "Management", "Professional Development"],
-            access: "Free learning; extras may cost",
-            accessType: "mixed",
-            details:
-                "Course access and certificates can have different terms. Check the individual course and certificate options.",
-            url: "https://alison.com/",
-            featured: 6
+                "Explore introductory programming courses and open study materials from the Massachusetts Institute of Technology.",
+            skills: [
+                "Programming",
+                "Computer science",
+                "Python",
+                "Independent study"
+            ],
+            url:
+                "https://ocw.mit.edu/collections/introductory-programming/",
+            featured: true
         },
         {
-            id: "open-yale",
-            name: "Open Yale Courses",
-            initials: "Y",
-            markStyle: "blue",
+            id: "openlearn-computing-it",
+            title: "Introducing Computing and IT",
+            provider: "OpenLearn",
+            subject: "technology",
+            level: "beginner",
+            format: "self-paced",
+            duration: "10 hours",
+            cost: "free",
+            certificateStatus: "yes",
+            certificateDetails:
+                "OpenLearn offers a free statement of participation and, on eligible courses, a digital badge. Check the course page for eligibility.",
             description:
-                "Access selected introductory courses and educational materials from Yale University in subjects across the liberal arts and sciences.",
-            categories: ["Science", "Arts", "Business"],
-            tags: ["Humanities", "Social Sciences", "Lectures"],
-            access: "Free course materials",
-            accessType: "free",
-            details:
-                "Public course materials for independent learning. These resources do not provide Yale academic credit.",
-            url: "https://oyc.yale.edu/",
-            featured: 7
+                "Discover foundational computing and information technology concepts through an open learning resource.",
+            skills: [
+                "Computing",
+                "Information technology",
+                "Digital skills"
+            ],
+            url:
+                "https://www.open.edu/openlearn/digital/free-courses",
+            featured: false
         },
         {
-            id: "saylor",
-            name: "Saylor Academy",
-            initials: "SA",
-            markStyle: "purple",
+            id: "openlearn-cyber-security",
+            title: "Introduction to Cyber Security: Stay Safe Online",
+            provider: "OpenLearn",
+            subject: "technology",
+            level: "beginner",
+            format: "self-paced",
+            duration: "24 hours",
+            cost: "free",
+            certificateStatus: "yes",
+            certificateDetails:
+                "OpenLearn offers a free statement of participation and, on eligible courses, a digital badge. Check the course page for eligibility.",
             description:
-                "Study self-paced online courses in business, computer science, communication and other academic and professional subjects.",
-            categories: ["Business", "Technology", "Arts", "Data"],
-            tags: ["Self-Paced", "Career Skills", "Computer Science"],
-            access: "Free course access",
-            accessType: "free",
-            details:
-                "Many courses are free. Check the official site for current exam, certificate and credit-related conditions.",
-            url: "https://www.saylor.org/",
-            featured: 8
+                "Explore online security risks and learn practical ways to improve your digital safety.",
+            skills: [
+                "Cybersecurity",
+                "Online safety",
+                "Digital literacy"
+            ],
+            url:
+                "https://www.open.edu/openlearn/digital/free-courses",
+            featured: true
         },
         {
-            id: "odin-project",
-            name: "The Odin Project",
-            initials: "TOP",
-            markStyle: "navy",
+            id: "khan-academy-computing",
+            title: "Computing",
+            provider: "Khan Academy",
+            subject: "technology",
+            level: "mixed",
+            format: "self-paced",
+            duration: "",
+            cost: "free",
+            certificateStatus: "no",
+            certificateDetails:
+                "This directory listing is for learning content. A course certificate is not advertised for this listing.",
             description:
-                "Follow a project-based curriculum for learning web development, from foundations to more advanced development topics.",
-            categories: ["Technology"],
-            tags: ["Web Development", "JavaScript", "Full Stack"],
-            access: "Free curriculum",
-            accessType: "free",
-            details:
-                "An open learning curriculum with projects and community support.",
-            url: "https://www.theodinproject.com/",
-            featured: 9
+                "Explore computing topics and practise foundational concepts through Khan Academy's learning materials.",
+            skills: [
+                "Computing",
+                "Computer science",
+                "Digital skills"
+            ],
+            url: "https://www.khanacademy.org/computing",
+            featured: false
         },
         {
-            id: "mdn",
-            name: "MDN Web Docs",
-            initials: "MDN",
-            markStyle: "purple",
+            id: "harvard-cs50x",
+            title: "CS50x: Introduction to Computer Science",
+            provider: "Harvard University",
+            subject: "programming",
+            level: "beginner",
+            format: "structured-path",
+            duration: "",
+            cost: "free",
+            certificateStatus: "paid",
+            certificateDetails:
+                "Free study access is available. Harvard's verified certificate option has separate eligibility and payment requirements; check the current course page.",
             description:
-                "Use trusted web development guides, tutorials and documentation to learn HTML, CSS, JavaScript and browser technologies.",
-            categories: ["Technology"],
-            tags: ["HTML", "CSS", "JavaScript", "Web Standards"],
-            access: "Free documentation",
-            accessType: "free",
-            details:
-                "Free documentation and learning guides. This is primarily a reference and learning resource, not a certificate programme.",
-            url: "https://developer.mozilla.org/en-US/docs/Learn_web_development",
-            featured: 10
-        },
-        {
-            id: "harvard-cs50",
-            name: "CS50 by Harvard",
-            initials: "H",
-            markStyle: "red",
-            description:
-                "Explore computer science and programming through Harvard's CS50 learning resources, lectures and practical problem sets.",
-            categories: ["Technology", "Data"],
-            tags: ["Computer Science", "Python", "Programming"],
-            access: "Free learning options",
-            accessType: "free",
-            details:
-                "Course content can be accessed free through official learning options. Paid or verified certificates may have separate conditions.",
+                "Study computer science fundamentals, problem solving, algorithms, and programming through Harvard's introductory course.",
+            skills: [
+                "Computer science",
+                "Algorithms",
+                "C",
+                "Python",
+                "Problem solving"
+            ],
             url: "https://cs50.harvard.edu/x/",
-            featured: 11
-        },
-        {
-            id: "fao-elearning",
-            name: "FAO eLearning Academy",
-            initials: "FAO",
-            markStyle: "green",
-            description:
-                "Explore learning resources on food, agriculture, nutrition, sustainable development and related global challenges.",
-            categories: ["Science", "Health", "Business"],
-            tags: ["Agriculture", "Nutrition", "Sustainability"],
-            access: "Free learning",
-            accessType: "free",
-            details:
-                "Explore the official learning catalogue for course availability and any completion requirements.",
-            url: "https://elearning.fao.org/",
-            featured: 12
+            featured: true
         }
     ];
 
-    /* -----------------------------------------
-       MOBILE NAVIGATION
-    ----------------------------------------- */
+    /* -----------------------------------------------------
+       2. HELPER FUNCTIONS
+    ----------------------------------------------------- */
 
-    function closeMenu(returnFocus = false) {
+    function normalise(value) {
+        return String(value || "")
+            .toLowerCase()
+            .trim()
+            .replace(/\s+/g, " ");
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[character];
+        });
+    }
+
+    function getSubjectLabel(subject) {
+        const labels = {
+            technology: "Technology & IT",
+            programming: "Programming",
+            business: "Business",
+            science: "Science",
+            health: "Health",
+            languages: "Languages",
+            education: "Education",
+            "personal-development": "Personal development"
+        };
+
+        return labels[subject] || "General learning";
+    }
+
+    function getLevelLabel(level) {
+        const labels = {
+            beginner: "Beginner",
+            intermediate: "Intermediate",
+            advanced: "Advanced",
+            mixed: "Multiple levels"
+        };
+
+        return labels[level] || "Not specified";
+    }
+
+    function getFormatLabel(format) {
+        const labels = {
+            "self-paced": "Self-paced",
+            "structured-path": "Structured learning path",
+            "course-materials": "Open course materials"
+        };
+
+        return labels[format] || "Learning resource";
+    }
+
+    function getCertificateLabel(resource) {
+        if (resource.certificateStatus === "yes") {
+            return "Certificate / badge available";
+        }
+
+        if (resource.certificateStatus === "no") {
+            return "No certificate offered";
+        }
+
+        if (resource.certificateStatus === "paid") {
+            return "Paid certificate option";
+        }
+
+        return "Certificate details unconfirmed";
+    }
+
+    function getCostLabel(resource) {
+        if (resource.cost === "free") {
+            return "Free learning access";
+        }
+
+        if (resource.cost === "free-with-paid-certificate") {
+            return "Free learning; certificate may cost extra";
+        }
+
+        if (resource.cost === "free-open-materials") {
+            return "Free open learning materials";
+        }
+
+        return "Cost details need confirmation";
+    }
+
+    function resourceSearchText(resource) {
+        return normalise([
+            resource.title,
+            resource.provider,
+            resource.description,
+            resource.subject,
+            getSubjectLabel(resource.subject),
+            resource.level,
+            getLevelLabel(resource.level),
+            resource.format,
+            getFormatLabel(resource.format),
+            resource.duration,
+            resource.cost,
+            getCostLabel(resource),
+            resource.certificateStatus,
+            getCertificateLabel(resource),
+            resource.certificateDetails,
+            ...(resource.skills || [])
+        ].join(" "));
+    }
+
+    /* -----------------------------------------------------
+       3. RENDER COURSE CARDS
+    ----------------------------------------------------- */
+
+    function createResourceCard(resource) {
+        const skills = (resource.skills || [])
+            .slice(0, 4)
+            .map(skill => `
+                <span class="card-tag">${escapeHTML(skill)}</span>
+            `)
+            .join("");
+
+        const duration = resource.duration
+            ? `<span>${escapeHTML(resource.duration)}</span>`
+            : "";
+
+        return `
+            <article class="learning-card">
+                <div class="card-topline">
+                    <span class="provider-mark">
+                        ${escapeHTML(resource.provider)}
+                    </span>
+
+                    <span class="status-label">
+                        ${escapeHTML(getCostLabel(resource))}
+                    </span>
+                </div>
+
+                <h3>${escapeHTML(resource.title)}</h3>
+
+                <p class="provider-description">
+                    ${escapeHTML(resource.description)}
+                </p>
+
+                <div class="card-tags">
+                    <span class="card-tag">
+                        ${escapeHTML(getSubjectLabel(resource.subject))}
+                    </span>
+                    ${skills}
+                </div>
+
+                <div class="card-meta">
+                    <span>${escapeHTML(getLevelLabel(resource.level))}</span>
+                    <span>${escapeHTML(getFormatLabel(resource.format))}</span>
+                    ${duration}
+                </div>
+
+                <p class="certificate-info">
+                    <strong>${escapeHTML(getCertificateLabel(resource))}</strong>
+                    <span>${escapeHTML(resource.certificateDetails)}</span>
+                </p>
+
+                <a
+                    class="card-link"
+                    href="${escapeHTML(resource.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open ${escapeHTML(resource.title)} on the official provider website"
+                >
+                    Visit official learning resource
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </article>
+        `;
+    }
+
+    /* -----------------------------------------------------
+       4. FILTERING AND SEARCH
+    ----------------------------------------------------- */
+
+    function getSelectedValue(element) {
+        return element ? element.value : "all";
+    }
+
+    function getFilteredResources() {
+        const query = normalise(searchInput ? searchInput.value : "");
+        const subject = getSelectedValue(subjectFilter);
+        const level = getSelectedValue(levelFilter);
+        const format = getSelectedValue(formatFilter);
+        const certificate = getSelectedValue(certificateFilter);
+        const sort = getSelectedValue(sortResources);
+
+        let filtered = learningResources.filter(resource => {
+            const matchesSearch =
+                !query || resourceSearchText(resource).includes(query);
+
+            const matchesSubject =
+                subject === "all" || resource.subject === subject;
+
+            const matchesLevel =
+                level === "all" || resource.level === level;
+
+            const matchesFormat =
+                format === "all" || resource.format === format;
+
+            const matchesCertificate = (() => {
+                if (certificate === "all") return true;
+
+                if (certificate === "unknown") {
+                    return resource.certificateStatus === "unknown";
+                }
+
+                if (certificate === "yes") {
+                    return resource.certificateStatus === "yes";
+                }
+
+                if (certificate === "no") {
+                    return resource.certificateStatus === "no";
+                }
+
+                if (certificate === "paid") {
+                    return resource.certificateStatus === "paid";
+                }
+
+                return true;
+            })();
+
+            return (
+                matchesSearch &&
+                matchesSubject &&
+                matchesLevel &&
+                matchesFormat &&
+                matchesCertificate
+            );
+        });
+
+        if (sort === "title-asc") {
+            filtered.sort((a, b) => a.title.localeCompare(b.title));
+        } else if (sort === "title-desc") {
+            filtered.sort((a, b) => b.title.localeCompare(a.title));
+        } else if (sort === "level") {
+            const levelOrder = {
+                beginner: 1,
+                intermediate: 2,
+                advanced: 3,
+                mixed: 4
+            };
+
+            filtered.sort((a, b) =>
+                (levelOrder[a.level] || 99) -
+                (levelOrder[b.level] || 99)
+            );
+        } else {
+            filtered.sort((a, b) =>
+                Number(b.featured) - Number(a.featured) ||
+                a.title.localeCompare(b.title)
+            );
+        }
+
+        return filtered;
+    }
+
+    /* -----------------------------------------------------
+       5. UPDATE THE PAGE
+    ----------------------------------------------------- */
+
+    function renderResources() {
+        if (!learningGrid) return;
+
+        const filteredResources = getFilteredResources();
+
+        learningGrid.innerHTML = filteredResources
+            .map(createResourceCard)
+            .join("");
+
+        if (resultsCount) {
+            const count = filteredResources.length;
+            resultsCount.textContent =
+                `${count} learning ${count === 1 ? "opportunity" : "opportunities"} found`;
+        }
+
+        if (emptyState) {
+            emptyState.hidden = filteredResources.length !== 0;
+        }
+
+        learningGrid.hidden = filteredResources.length === 0;
+    }
+
+    /* -----------------------------------------------------
+       6. RESET SEARCH AND FILTERS
+    ----------------------------------------------------- */
+
+    function resetAllFilters() {
+        if (searchInput) searchInput.value = "";
+        if (subjectFilter) subjectFilter.value = "all";
+        if (levelFilter) levelFilter.value = "all";
+        if (formatFilter) formatFilter.value = "all";
+        if (certificateFilter) certificateFilter.value = "all";
+        if (sortResources) sortResources.value = "featured";
+
+        const url = new URL(window.location.href);
+        url.searchParams.delete("search");
+        url.searchParams.delete("subject");
+
+        window.history.replaceState({}, "", url);
+        renderResources();
+    }
+
+    /* -----------------------------------------------------
+       7. INITIALISE URL SEARCH
+
+       Supports:
+       free-learning.html?search=python
+       free-learning.html?subject=programming
+    ----------------------------------------------------- */
+
+    const pageURL = new URL(window.location.href);
+    const initialSearch = pageURL.searchParams.get("search") || "";
+    const initialSubject = pageURL.searchParams.get("subject") || "";
+
+    if (searchInput) {
+        searchInput.value = initialSearch;
+    }
+
+    if (subjectFilter && initialSubject) {
+        const validSubjects = Array.from(subjectFilter.options)
+            .map(option => option.value);
+
+        if (validSubjects.includes(initialSubject)) {
+            subjectFilter.value = initialSubject;
+        }
+    }
+
+    /* -----------------------------------------------------
+       8. EVENT LISTENERS
+    ----------------------------------------------------- */
+
+    if (searchForm) {
+        searchForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const url = new URL(window.location.href);
+            const query = searchInput ? searchInput.value.trim() : "";
+
+            if (query) {
+                url.searchParams.set("search", query);
+            } else {
+                url.searchParams.delete("search");
+            }
+
+            window.history.replaceState({}, "", url);
+            renderResources();
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener("input", renderResources);
+    }
+
+    [
+        subjectFilter,
+        levelFilter,
+        formatFilter,
+        certificateFilter,
+        sortResources
+    ].forEach(control => {
+        if (control) {
+            control.addEventListener("change", renderResources);
+        }
+    });
+
+    if (resetFilters) {
+        resetFilters.addEventListener("click", resetAllFilters);
+    }
+
+    if (emptyResetButton) {
+        emptyResetButton.addEventListener("click", resetAllFilters);
+    }
+
+    /* -----------------------------------------------------
+       9. MOBILE NAVIGATION
+    ----------------------------------------------------- */
+
+    function closeMenu() {
         if (!menuToggle || !mainNav) return;
 
         mainNav.classList.remove("is-open");
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation menu");
         document.body.classList.remove("menu-open");
-
-        if (returnFocus) {
-            menuToggle.focus();
-        }
     }
 
     if (menuToggle && mainNav) {
@@ -261,17 +688,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        mainNav.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => closeMenu());
+        mainNav.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeMenu);
         });
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
-                closeMenu(true);
-            }
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeMenu();
         });
 
-        document.addEventListener("click", (event) => {
+        document.addEventListener("click", event => {
             if (
                 mainNav.classList.contains("is-open") &&
                 !mainNav.contains(event.target) &&
@@ -282,241 +707,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         window.addEventListener("resize", () => {
-            if (window.innerWidth > 800) {
-                closeMenu();
-            }
+            if (window.innerWidth > 800) closeMenu();
         });
     }
 
-    /* -----------------------------------------
-       RESOURCE CARD RENDERING
-    ----------------------------------------- */
+    /* -----------------------------------------------------
+       10. FIRST RENDER
+    ----------------------------------------------------- */
 
-    function createResourceCard(resource) {
-        const card = document.createElement("article");
-        card.className = "learning-card";
-
-        const tagsHTML = resource.tags
-            .map((tag) => `<span class="card-tag">${tag}</span>`)
-            .join("");
-
-        const categoryText = resource.categories.join(", ");
-
-        const accessLabel =
-            resource.accessType === "mixed"
-                ? "mixed"
-                : resource.accessType === "free"
-                    ? "free"
-                    : "open";
-
-        card.innerHTML = `
-            <div class="card-topline">
-                <div class="provider-mark ${resource.markStyle}"
-                     aria-label="${resource.name} abbreviation">
-                    ${resource.initials}
-                </div>
-
-                <span class="status-label ${accessLabel}">
-                    ${resource.access}
-                </span>
-            </div>
-
-            <h3>${resource.name}</h3>
-
-            <p class="provider-description">
-                ${resource.description}
-            </p>
-
-            <div class="card-tags">
-                ${tagsHTML}
-            </div>
-
-            <p class="card-meta">
-                <strong>Subjects:</strong> ${categoryText}<br>
-                ${resource.details}
-            </p>
-
-            <a
-                class="card-link"
-                href="${resource.url}"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit the official ${resource.name} website (opens in a new tab)"
-            >
-                <span>Visit official website</span>
-                <span aria-hidden="true">↗</span>
-            </a>
-        `;
-
-        return card;
-    }
-
-    /* -----------------------------------------
-       SEARCH AND FILTERING
-    ----------------------------------------- */
-
-    function getFilteredResources() {
-        let filtered = resources.filter((resource) => {
-            const matchesCategory =
-                activeCategory === "All" ||
-                resource.categories.includes(activeCategory);
-
-            const searchableText = [
-                resource.name,
-                resource.description,
-                resource.access,
-                resource.details,
-                ...resource.categories,
-                ...resource.tags
-            ]
-                .join(" ")
-                .toLowerCase();
-
-            const matchesSearch = searchableText.includes(
-                searchQuery.toLowerCase()
-            );
-
-            return matchesCategory && matchesSearch;
-        });
-
-        if (sortResources && sortResources.value === "name") {
-            filtered = [...filtered].sort((a, b) =>
-                a.name.localeCompare(b.name)
-            );
-        } else {
-            filtered = [...filtered].sort(
-                (a, b) => a.featured - b.featured
-            );
-        }
-
-        return filtered;
-    }
-
-    function renderResources() {
-        const filteredResources = getFilteredResources();
-
-        learningGrid.replaceChildren();
-
-        filteredResources.forEach((resource) => {
-            learningGrid.appendChild(createResourceCard(resource));
-        });
-
-        const total = filteredResources.length;
-        const resourceWord = total === 1 ? "resource" : "resources";
-
-        resultsCount.innerHTML =
-            `<strong>${total}</strong> ${resourceWord} found`;
-
-        emptyState.hidden = total !== 0;
-        learningGrid.hidden = total === 0;
-    }
-
-    function setActiveCategory(category) {
-        activeCategory = category;
-
-        filterButtons.forEach((button) => {
-            const isActive = button.dataset.category === category;
-
-            button.classList.toggle("active", isActive);
-            button.setAttribute("aria-pressed", String(isActive));
-        });
-
-        renderResources();
-    }
-
-    filterButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            setActiveCategory(button.dataset.category || "All");
-        });
-    });
-
-    if (searchInput) {
-        searchInput.addEventListener("input", () => {
-            searchQuery = searchInput.value.trim();
-            renderResources();
-        });
-    }
-
-    if (searchForm) {
-        searchForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            searchQuery = searchInput.value.trim();
-            renderResources();
-
-            document.getElementById("learningResources").scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                    ? "auto"
-                    : "smooth",
-                block: "start"
-            });
-        });
-    }
-
-    if (sortResources) {
-        sortResources.addEventListener("change", renderResources);
-    }
-
-    /* -----------------------------------------
-       RESET FILTERS
-    ----------------------------------------- */
-
-    function clearFilters() {
-        activeCategory = "All";
-        searchQuery = "";
-
-        if (searchInput) {
-            searchInput.value = "";
-        }
-
-        if (sortResources) {
-            sortResources.value = "featured";
-        }
-
-        setActiveCategory("All");
-    }
-
-    if (resetFilters) {
-        resetFilters.addEventListener("click", clearFilters);
-    }
-
-    if (emptyResetButton) {
-        emptyResetButton.addEventListener("click", clearFilters);
-    }
-
-    /* -----------------------------------------
-       READ HOMEPAGE SEARCH AND SUBJECT PARAMS
-
-       Examples:
-       free-learning.html?search=technology
-       free-learning.html?subject=Technology
-    ----------------------------------------- */
-
-    const params = new URLSearchParams(window.location.search);
-    const initialSearch = params.get("search") || "";
-    const requestedSubject = params.get("subject") || "All";
-
-    if (searchInput) {
-        searchInput.value = initialSearch;
-        searchQuery = initialSearch.trim();
-    }
-
-    const validCategories = [
-        "All",
-        "Technology",
-        "Business",
-        "Science",
-        "Health",
-        "Languages",
-        "Arts",
-        "Data",
-        "Personal Development"
-    ];
-
-    const matchingCategory = validCategories.find(
-        (category) =>
-            category.toLowerCase() === requestedSubject.toLowerCase()
-    );
-
-    setActiveCategory(matchingCategory || "All");
+    renderResources();
 });
